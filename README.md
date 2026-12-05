@@ -1,5 +1,5 @@
-# python-tryton
-Prácticas y desarrollo de módulos Tryton con Python.
+# GNU-HEALTH Historia Clínica
+Proyecto de Investigación.
 
 > Sitio publicado: [historia-clinica-gnu-health.vercel.app](https://historia-clinica-gnu-health.vercel.app) · [Código del sitio](sitio/index.html) · [Informe completo en PDF](docs/historia-clinica-gnu-health.pdf)
 
