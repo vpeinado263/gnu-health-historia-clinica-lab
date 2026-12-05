@@ -230,3 +230,56 @@ Se documentarán:
 * DBeaver.
 
 Esta información se encuentra separada de la instalación base para mantener diferenciadas la configuración del sistema y la arquitectura de red.
+
+---
+
+## 12. Instalación de los módulos propios (Historia Clínica)
+
+Los tres módulos desarrollados extienden GNU Health sin modificar el código oficial. Se instalan en el servidor GNU Health existente.
+
+### 12.1 Módulos y orden de dependencias
+
+| Orden | Módulo | Ruta en repositorio | Dependencias |
+|-------|--------|---------------------|--------------|
+| 1 | `z_health_patient_id` | `module/z_health_patient_id` | Ninguna |
+| 2 | `z_health_hcop` | `module/z_health_hcop` | Ninguna |
+| 3 | `z_health_historia_clinica` | `module/z_health_historia_clinica` | Requiere los dos anteriores |
+
+El módulo `z_health_historia_clinica` depende de los otros dos para mostrar la pestaña **Identificación** y el campo **HCOP** en la ficha única.
+
+### 12.2 Pasos de instalación
+
+1. **Copiar las carpetas** al directorio de módulos locales del servidor:
+   ```bash
+   cp -r module/z_health_patient_id module/z_health_hcop module/z_health_historia_clinica /opt/gnuhealth/local/modules/
+   ```
+
+2. **Enlazar en trytond/modules** (dentro del entorno virtual de GNU Health):
+   ```bash
+   cd /opt/gnuhealth/his-50/venv/lib/python3.11/site-packages/trytond/modules
+   ln -s /opt/gnuhealth/local/modules/z_health_patient_id
+   ln -s /opt/gnuhealth/local/modules/z_health_hcop
+   ln -s /opt/gnuhealth/local/modules/z_health_historia_clinica
+   ```
+
+3. **Actualizar cada módulo en orden** con `trytond-admin`:
+   ```bash
+   trytond-admin -c /etc/trytond.conf -d health50 --update=z_health_patient_id
+   trytond-admin -c /etc/trytond.conf -d health50 --update=z_health_hcop
+   trytond-admin -c /etc/trytond.conf -d health50 --update=z_health_historia_clinica
+   ```
+
+4. **Reiniciar el servicio** GNU Health:
+   ```bash
+   sudo systemctl restart gnuhealth.service
+   ```
+
+### 12.3 Verificación
+
+- Acceder al cliente GNU Health.
+- Ir a **Pacientes** → buscar un paciente → abrir su ficha.
+- Verificar que aparece la pestaña **Identificación** (módulo `z_health_patient_id`).
+- En la pestaña **Condiciones**, verificar la casilla **HCOP** (módulo `z_health_hcop`).
+- En el menú principal, buscar **Historia Clínica** → **Buscar paciente** (módulo `z_health_historia_clinica`).
+
+Probado en GNU Health 5.0 (Tryton 7.0.33, PostgreSQL 15).

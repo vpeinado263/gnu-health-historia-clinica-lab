@@ -43,3 +43,7 @@ Thumbs.db
 # Archivos temporales
 *.tmp
 *.temp
+.kilo
+
+# Documentos internos no versionados
+RESUMEN_PROYECTO.txt
